@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Calculadora de Autonomía de Baterías mAh / Wh y Consumo en Vatios</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #0B0F17; color: #F1F5F9; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; margin-top: 0; color: #FFFFFF; }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px; }
+  .site-header { position: sticky; top: 0; z-index: 30; background: rgba(11,15,23,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #1E293B; }
+  .header-inner { max-width: 1060px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .card { background: #111827; border: 1px solid #1E293B; border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .inp { width: 100%; margin-top: 6px; padding: 9px 12px; border-radius: 8px; border: 1px solid #334155; background: #0B0F17; color: #F8FAFC; font-size: 14px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245,158,11,0.16); color: #FBBF24; border: 1px solid rgba(245,158,11,0.35); }
+  .btn-amazon { display: inline-block; padding: 10px 18px; border-radius: 10px; background: #FF9900; color: #0B0F17; font-size: 13px; font-weight: 800; }
+  .btn-amazon:hover { background: #E68A00; }
+  .btn-sec { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid #334155; color: #CBD5E1; font-size: 13px; font-weight: 600; }
+  .table-wrap { overflow-x: auto; background: #111827; border: 1px solid #1E293B; border-radius: 16px; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+  th { background: #0F172A; color: #94A3B8; font-size: 12px; text-transform: uppercase; padding: 12px 16px; border-bottom: 1px solid #1E293B; }
+  td { padding: 14px 16px; border-bottom: 1px solid #1E293B; color: #E2E8F0; }
+  .site-footer { border-top: 1px solid #1E293B; background: #0B0F17; margin-top: 40px; padding: 24px 20px; font-size: 12px; color: #94A3B8; }
+</style>
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a href="../index.html" style="font-weight:800;font-size:18px;">Observatorio Técnico</a>
+    <a href="../index.html" class="btn-sec">Volver al directorio</a>
+  </div></header>
+  <main class="wrap">
+    <span class="badge">Electrónica · Calculadora</span>
+    <h1 style="margin-top:10px;margin-bottom:8px;">Calculadora de Autonomía de Baterías mAh / Wh y Consumo en Vatios</h1>
+    <p style="color:#94A3B8;margin-bottom:20px;">Calcula los Wh reales y las horas de duración según el consumo de tu proyecto o equipo.</p>
+    
+        <div class="card">
+          <h2>Autonomía Real en Horas y Vatios-Hora</h2>
+          <div class="grid-3">
+            <label style="font-size:13px;">Capacidad (mAh)<input id="bat-mah" type="number" value="3000" oninput="calcBat()" class="inp"/></label>
+            <label style="font-size:13px;">Voltaje nominal (V)<input id="bat-v" type="number" step="0.1" value="3.7" oninput="calcBat()" class="inp"/></label>
+            <label style="font-size:13px;">Consumo carga (W)<input id="bat-w" type="number" step="0.1" value="2.5" oninput="calcBat()" class="inp"/></label>
+          </div>
+          <div id="bat-out" class="font-mono" style="margin-top:14px;padding:12px;background:#0B0F17;border-radius:8px;color:#34D399;font-weight:700;">Energía: 11.10 Wh · Autonomía aprox.: 4.44 h</div>
+        </div>
+        <script>
+          function calcBat(){
+            const mah=parseFloat(document.getElementById('bat-mah').value||0), v=parseFloat(document.getElementById('bat-v').value||0), w=Math.max(0.1,parseFloat(document.getElementById('bat-w').value||1));
+            const wh=(mah/1000)*v;
+            document.getElementById('bat-out').textContent='Energía: '+wh.toFixed(2)+' Wh · Autonomía aprox.: '+(wh/w).toFixed(2)+' h';
+          }
+        </script>
+    <section class="card">
+      <h2 style="font-size:18px;margin-bottom:10px;">Herramientas recomendadas en Amazon.es</h2>
+      <div style="display:flex;flex-wrap:wrap;"><a href='https://www.amazon.es/s?k=bateria+18650+recargable+cargador&amp;tag=v3digitales-21' rel='nofollow sponsored noopener' target='_blank' class='btn-amazon' style='margin-right:8px;margin-bottom:8px;'>Baterías 9V y pilas recargables 18650</a><a href='https://www.amazon.es/s?k=cargador+baterias+li-ion+18650&amp;tag=v3digitales-21' rel='nofollow sponsored noopener' target='_blank' class='btn-amazon' style='margin-right:8px;margin-bottom:8px;'>Cargador inteligente de baterías Li-Ion</a><a href='https://www.amazon.es/s?k=tester+capacidad+baterias&amp;tag=v3digitales-21' rel='nofollow sponsored noopener' target='_blank' class='btn-amazon' style='margin-right:8px;margin-bottom:8px;'>Tester comprobador de capacidad USB/baterías</a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap" style="padding:0;">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables (tag: v3digitales-21). Contacto comercial: v3digitales@gmail.com</div></footer>
+</body></html>

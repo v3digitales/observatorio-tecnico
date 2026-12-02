@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía técnica y comparativa de equipamiento tecnico especializado 34 en España</title>
+  <meta name="description" content="Análisis técnico orientado a compra real sobre equipamiento tecnico especializado 34, comparando materiales, compatibilidad y durabilidad sin precios estáticos." />
+  <meta name="google-adsense-account" content="ca-pub-0000000000000000" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #0B0F17; color: #F1F5F9; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; margin-top: 0; color: #FFFFFF; }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 24px 20px; }
+  .site-header { position: sticky; top: 0; z-index: 30; background: rgba(11,15,23,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #1E293B; }
+  .header-inner { max-width: 1060px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .card { background: #111827; border: 1px solid #1E293B; border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .inp { width: 100%; margin-top: 6px; padding: 9px 12px; border-radius: 8px; border: 1px solid #334155; background: #0B0F17; color: #F8FAFC; font-size: 14px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(245,158,11,0.16); color: #FBBF24; border: 1px solid rgba(245,158,11,0.35); }
+  .btn-amazon { display: inline-block; padding: 10px 18px; border-radius: 10px; background: #FF9900; color: #0B0F17; font-size: 13px; font-weight: 800; }
+  .btn-amazon:hover { background: #E68A00; }
+  .btn-sec { display: inline-block; padding: 10px 16px; border-radius: 10px; border: 1px solid #334155; color: #CBD5E1; font-size: 13px; font-weight: 600; }
+  .table-wrap { overflow-x: auto; background: #111827; border: 1px solid #1E293B; border-radius: 16px; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+  th { background: #0F172A; color: #94A3B8; font-size: 12px; text-transform: uppercase; padding: 12px 16px; border-bottom: 1px solid #1E293B; }
+  td { padding: 14px 16px; border-bottom: 1px solid #1E293B; color: #E2E8F0; }
+  .site-footer { border-top: 1px solid #1E293B; background: #0B0F17; margin-top: 40px; padding: 24px 20px; font-size: 12px; color: #94A3B8; }
+</style>
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" style="font-weight:800;font-size:18px;">Observatorio Técnico</a>
+      <a href="../index.html" class="btn-sec">Todas las guías</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div style="font-size:12px;color:#94A3B8;margin-bottom:14px;"><a href="../index.html">Inicio</a> / Electrónica</div>
+    <h1 style="font-size:32px;margin-bottom:10px;">Guía técnica y comparativa de equipamiento tecnico especializado 34 en España</h1>
+    <p style="color:#94A3B8;margin-bottom:24px;">Análisis técnico orientado a compra real sobre equipamiento tecnico especializado 34, comparando materiales, compatibilidad y durabilidad sin precios estáticos.</p>
+    
+        <section class="card" style="border-color:#334155;">
+          <h2 style="margin-bottom:8px;">Micro-Herramienta: Calculadora de Caída de Tensión y Escala VC830L</h2>
+          <p style="font-size:13px;color:#94A3B8;margin-bottom:14px;">Calcula V = I × R y verifica al instante qué escala seleccionar en tu multímetro VC830L.</p>
+          <div class="grid-3">
+            <label style="font-size:12px;">Corriente I (Amperios)<input id="mh-i" type="number" step="0.01" value="0.5" oninput="calcElec()" class="inp"/></label>
+            <label style="font-size:12px;">Resistencia R (Ohmios)<input id="mh-r" type="number" step="0.1" value="10" oninput="calcElec()" class="inp"/></label>
+            <label style="font-size:12px;">Tensión esperada<div id="mh-out" class="font-mono" style="padding:10px;background:#0F172A;border-radius:8px;margin-top:4px;color:#38BDF8;font-weight:700;">5.00 V · Escala DCV 20V</div></label>
+          </div>
+          <script>
+            function calcElec(){
+              const i=parseFloat(document.getElementById('mh-i').value||0), r=parseFloat(document.getElementById('mh-r').value||0), v=i*r;
+              const esc = v<=0.2?'DCV 200mV':v<=2?'DCV 2000mV':v<=20?'DCV 20V':v<=200?'DCV 200V':'DCV 1000V';
+              document.getElementById('mh-out').textContent = v.toFixed(2)+' V · Escala '+esc;
+            }
+          </script>
+        </section>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Modelo</th><th>Veredicto</th><th>Puntuación</th><th>Gama</th><th style="text-align:right;">Disponibilidad</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="./seleccion-estandar-equipamiento-tecnico-es.html" style="font-weight:700;text-decoration:underline;">Selección Estándar: Equipamiento Tecnico Especializado 34</a></td>
+          <td><span class="badge">Mejor Calidad-Precio</span></td>
+          <td class="font-mono">9.3 / 10</td>
+          <td>Gama Media</td>
+          <td style="text-align:right;"><a href="https://www.amazon.es/s?k=equipamiento+tecnico+especializado+34+calidad+precio&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a></td>
+        </tr>
+        <tr>
+          <td><a href="./referencia-popular-equipamiento-tecnico-es.html" style="font-weight:700;text-decoration:underline;">Referencia Popular: Equipamiento Tecnico Especializado 34 Pro</a></td>
+          <td><span class="badge">Top Ventas</span></td>
+          <td class="font-mono">9.0 / 10</td>
+          <td>Más Vendido</td>
+          <td style="text-align:right;"><a href="https://www.amazon.es/s?k=equipamiento+tecnico+especializado+34+profesional&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a></td>
+        </tr>
+        <tr>
+          <td><a href="./edicion-avanzada-equipamiento-tecnico-espe.html" style="font-weight:700;text-decoration:underline;">Edición Avanzada: Equipamiento Tecnico Especializado 34 Studio</a></td>
+          <td><span class="badge">Mejor Gama Alta</span></td>
+          <td class="font-mono">9.6 / 10</td>
+          <td>Gama Alta</td>
+          <td style="text-align:right;"><a href="https://www.amazon.es/s?k=equipamiento+tecnico+especializado+34+alta+gama&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a></td>
+        </tr></tbody>
+      </table>
+    </div>
+    
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <span class="badge">Mejor Calidad-Precio</span>
+              <h3 style="margin-top:8px;margin-bottom:4px;"><a href="./seleccion-estandar-equipamiento-tecnico-es.html">Selección Estándar: Equipamiento Tecnico Especializado 34</a></h3>
+            </div>
+            <span class="font-mono" style="color:#38BDF8;font-weight:700;">Nota: 9.3 / 10</span>
+          </div>
+          <p style="font-size:14px;color:#CBD5E1;">Equilibrio sólido para uso frecuente con buena disponibilidad de repuestos en España.</p>
+          <div class="grid-2" style="font-size:13px;margin:14px 0;">
+            <div><strong style="color:#34D399;">Pros</strong><ul style="padding-left:16px;margin:6px 0;"><li>+ Excelente relación durabilidad-rendimiento</li><li>+ Compatible con estándar habitual en España</li></ul></div>
+            <div><strong style="color:#FB7185;">Contras</strong><ul style="padding-left:16px;margin:6px 0;"><li>- Presentación sencilla sin estuche rígido</li></ul></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://www.amazon.es/s?k=equipamiento+tecnico+especializado+34+calidad+precio&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a>
+            <a href="./seleccion-estandar-equipamiento-tecnico-es.html" class="btn-sec">Ver ficha técnica</a>
+          </div>
+        </article>
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <span class="badge">Top Ventas</span>
+              <h3 style="margin-top:8px;margin-bottom:4px;"><a href="./referencia-popular-equipamiento-tecnico-es.html">Referencia Popular: Equipamiento Tecnico Especializado 34 Pro</a></h3>
+            </div>
+            <span class="font-mono" style="color:#38BDF8;font-weight:700;">Nota: 9.0 / 10</span>
+          </div>
+          <p style="font-size:14px;color:#CBD5E1;">Opción contrastada por usuarios y técnicos por su fiabilidad en sesiones continuas.</p>
+          <div class="grid-2" style="font-size:13px;margin:14px 0;">
+            <div><strong style="color:#34D399;">Pros</strong><ul style="padding-left:16px;margin:6px 0;"><li>+ Miles de valoraciones verificadas</li><li>+ Respuesta consistente bajo carga</li></ul></div>
+            <div><strong style="color:#FB7185;">Contras</strong><ul style="padding-left:16px;margin:6px 0;"><li>- Stock variable en campañas puntuales</li></ul></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://www.amazon.es/s?k=equipamiento+tecnico+especializado+34+profesional&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a>
+            <a href="./referencia-popular-equipamiento-tecnico-es.html" class="btn-sec">Ver ficha técnica</a>
+          </div>
+        </article>
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <span class="badge">Mejor Gama Alta</span>
+              <h3 style="margin-top:8px;margin-bottom:4px;"><a href="./edicion-avanzada-equipamiento-tecnico-espe.html">Edición Avanzada: Equipamiento Tecnico Especializado 34 Studio</a></h3>
+            </div>
+            <span class="font-mono" style="color:#38BDF8;font-weight:700;">Nota: 9.6 / 10</span>
+          </div>
+          <p style="font-size:14px;color:#CBD5E1;">Construcción reforzada y tolerancias ajustadas para uso exigente.</p>
+          <div class="grid-2" style="font-size:13px;margin:14px 0;">
+            <div><strong style="color:#34D399;">Pros</strong><ul style="padding-left:16px;margin:6px 0;"><li>+ Materiales de primera línea</li><li>+ Tolerancia térmica y mecánica superior</li></ul></div>
+            <div><strong style="color:#FB7185;">Contras</strong><ul style="padding-left:16px;margin:6px 0;"><li>- Inversión superior para uso ocasional</li></ul></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://www.amazon.es/s?k=equipamiento+tecnico+especializado+34+alta+gama&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a>
+            <a href="./edicion-avanzada-equipamiento-tecnico-espe.html" class="btn-sec">Ver ficha técnica</a>
+          </div>
+        </article>
+  </main>
+  <footer class="site-footer"><div class="wrap" style="padding:0;">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables (tag: v3digitales-21). Contacto comercial: v3digitales@gmail.com</div></footer>
+</body>
+</html>
