@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /.env
-Disallow: /.git/
-Disallow: /.dev/
+
 Sitemap: https://v3digitales.github.io/observatorio-tecnico/sitemap.xml
