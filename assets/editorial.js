@@ -133,12 +133,15 @@
   });
 
   document.querySelectorAll('[data-cat-jump]').forEach(function (link) {
-    link.addEventListener('click', function () {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
       activeCat = link.getAttribute('data-cat-jump') || 'all';
       pills.forEach(function (p) {
         p.classList.toggle('active', p.getAttribute('data-cat-filter') === activeCat);
       });
       applyGuideFilter();
+      var catSec = document.getElementById('catalogo');
+      if (catSec) catSec.scrollIntoView({ behavior: 'smooth' });
     });
   });
 

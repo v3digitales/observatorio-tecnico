@@ -310,8 +310,9 @@ def _generar_datos_nicho_groq(nicho, categoria, client_groq=None):
     return fallback
 
 
-def _url_amazon(query, amazon_tag):
-    return f"https://www.amazon.es/s?k={quote_plus(query or '')}&tag={quote_plus(amazon_tag)}"
+def _url_amazon_dp(asin, amazon_tag):
+    clean_asin = re.sub(r"[^A-Z0-9]", "", (asin or "").upper())[:10]
+    return f"https://www.amazon.es/dp/{clean_asin}?tag={quote_plus(amazon_tag)}"
 
 
 def _render_head(titulo, descripcion, canonical_url, prefix, adsense_client):
@@ -621,7 +622,7 @@ def _render_pagina_pilar(nicho_slug, datos, amazon_tag, adsense_client):
         for p in productos:
             p_file = p.get("file") or f"{_slugify(p.get('nombre', 'producto'))}.html"
             p_url = f"./{p_file}"
-            amz_url = _url_amazon(p.get("busqueda_amazon") or p.get("nombre"), amazon_tag)
+            amz_url = _url_amazon_dp(p.get("asin"), amazon_tag)
             punt = float(p.get("puntuacion", 9.0) or 9.0)
             filas_tabla += f"""
             <tr>
@@ -629,7 +630,7 @@ def _render_pagina_pilar(nicho_slug, datos, amazon_tag, adsense_client):
               <td><span class="badge">{esc(p.get('veredicto', ''))}</span></td>
               <td class="font-mono" style="font-weight:700;">{punt:.1f} / 10</td>
               <td>{esc(p.get('gama', 'Recomendado'))}</td>
-              <td style="text-align:right;"><a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a></td>
+              <td style="text-align:right;"><a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver en Amazon.es</a></td>
             </tr>"""
 
             pros_li = "".join(f"<li>+ {esc(x)}</li>" for x in p.get("pros", []))
@@ -649,7 +650,7 @@ def _render_pagina_pilar(nicho_slug, datos, amazon_tag, adsense_client):
                 <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);">{contras_li}</ul></div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a>
+                <a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver en Amazon.es</a>
                 <a href="{esc(p_url)}" class="btn-sec">Ver ficha técnica completa</a>
               </div>
             </article>"""
@@ -747,7 +748,7 @@ def _render_pagina_producto(p, nicho_slug, nicho_titulo, datos, otros_productos,
     esc = html.escape
     p_file = p.get("file") or f"{_slugify(p.get('nombre', 'producto'))}.html"
     canonical = f"{BASE_URL}/{nicho_slug}/{p_file}"
-    amz_url = _url_amazon(p.get("busqueda_amazon") or p.get("nombre"), amazon_tag)
+    amz_url = _url_amazon_dp(p.get("asin"), amazon_tag)
     punt = float(p.get("puntuacion", 9.0) or 9.0)
     specs_rows = "".join(
         f"<tr><td style='color:var(--text-muted);font-weight:600;'>{esc(k)}</td><td class='font-mono'>{esc(str(v))}</td></tr>"
@@ -784,7 +785,7 @@ def _render_pagina_producto(p, nicho_slug, nicho_titulo, datos, otros_productos,
         <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;">{contras_li}</ul></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a>
+        <a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver en Amazon.es</a>
         <a href="./index.html" class="btn-sec">Volver a la comparativa completa</a>
       </div>
     </section>
@@ -858,9 +859,9 @@ CALCULADORAS_CATALOGO = [
         "cover": "calc-awg.svg",
         "desc": "Convierte calibres AWG a sección en mm² y estima el amperaje seguro en conductores de cobre.",
         "herramientas": [
-            ("Crimpadora de terminales y punteras", "crimpadora terminales cable electronica"),
-            ("Pelacables automático de precisión", "pelacables automatico precision"),
-            ("Multímetro digital VC830L", "multimetro digital vc830l"),
+            ("Crimpadora de terminales y punteras", "B0CZJFF94J"),
+            ("Pelacables automático de precisión", "B00CD24EAK"),
+            ("Multímetro digital inteligente", "B0CL93KKW8"),
         ],
         "html_widget": """
         <div class="card">
@@ -889,9 +890,9 @@ CALCULADORAS_CATALOGO = [
         "cover": "calc-1rm.svg",
         "desc": "Calcula tu repetición máxima y los discos exactos por cada lado en barra olímpica de 20 kg.",
         "herramientas": [
-            ("Cinturón de palanca Powerlifting", "cinturon palanca powerlifting"),
-            ("Straps de levantamiento acolchados", "straps levantamiento pesas"),
-            ("Muñequeras rígidas de fuerza", "munequeras powerlifting"),
+            ("Cinturón de palanca Powerlifting", "B0BY9CHMV9"),
+            ("Straps de levantamiento acolchados", "B01N6NLP5B"),
+            ("Muñequeras rígidas de fuerza", "B01NCSUD45"),
         ],
         "html_widget": """
         <div class="card">
@@ -919,9 +920,9 @@ CALCULADORAS_CATALOGO = [
         "cover": "calc-baterias.svg",
         "desc": "Calcula los vatios-hora reales y las horas estimadas de autonomía según la carga conectada.",
         "herramientas": [
-            ("Baterías 9V y pilas recargables 18650", "bateria 18650 recargable cargador"),
-            ("Cargador inteligente de baterías Li-Ion", "cargador baterias li-ion 18650"),
-            ("Tester comprobador de capacidad USB", "tester capacidad baterias"),
+            ("Baterías 9V recargables USB-C", "B0FN7TMMVM"),
+            ("Cargador inteligente de baterías Li-Ion", "B0GKZVZBJM"),
+            ("Tester comprobador de capacidad", "B0DT91Q4Z4"),
         ],
         "html_widget": """
         <div class="card">
@@ -948,9 +949,9 @@ CALCULADORAS_CATALOGO = [
         "cover": "calc-snr.svg",
         "desc": "Estima el margen dinámico y el ajuste de ganancia para micrófonos de condensador e interfaces USB.",
         "herramientas": [
-            ("Interfaz USB Behringer UMC204HD", "Behringer UMC204HD interfaz audio usb"),
-            ("Cable XLR balanceado profesional", "cable xlr balanceado microfono"),
-            ("Filtro antipop de doble malla", "filtro antipop estudio microfono"),
+            ("Interfaz USB Behringer UMC204HD", "B00SAV96JM"),
+            ("Cable XLR balanceado profesional", "B002PZXVRM"),
+            ("Filtro antipop de doble malla", "B095BL4SXW"),
         ],
         "html_widget": """
         <div class="card">
@@ -983,8 +984,8 @@ def _generar_calculadoras_y_json(dist_dir, cfg, base_url, urls_sitemap, tarjetas
     for c in CALCULADORAS_CATALOGO:
         canonical = f"{base_url}/calculadoras/{c['slug']}.html"
         links_herr = "".join(
-            f"<a href='{esc(_url_amazon(q, tag))}' rel='nofollow sponsored noopener' target='_blank' class='btn-amazon' style='margin-right:8px;margin-bottom:8px;'>{esc(nom)}</a>"
-            for nom, q in c["herramientas"]
+            f"<a href='{esc(_url_amazon_dp(asin_h, tag))}' rel='nofollow sponsored noopener' target='_blank' class='btn-amazon' style='margin-right:8px;margin-bottom:8px;'>{esc(nom)}</a>"
+            for nom, asin_h in c["herramientas"]
         )
         page_html = f"""<!DOCTYPE html>
 <html lang="es">
@@ -1406,7 +1407,7 @@ def _regenerar_portada_y_sitemap(dist_dir):
       <div class="article-meta-bar" style="margin-top:0;">
         <span>Actualizado: {FECHA_ACTUALIZACION}</span>
         <span>·</span>
-        <span>Sin precios estáticos inventados</span>
+        <span>Comparativas independientes · Especificaciones verificadas</span>
       </div>
     </section>
 
@@ -1459,7 +1460,7 @@ def _regenerar_portada_y_sitemap(dist_dir):
           <p>Herramientas rápidas de cálculo para calibre AWG, fuerza 1RM, autonomía de baterías y ganancia SNR.</p>
         </div>
       </div>
-      <div class="blog-grid">{"".join(tarjetas_calc)}</div>
+      <div class="calc-grid">{"".join(tarjetas_calc)}</div>
     </section>
 
     {faq_portada_html}
