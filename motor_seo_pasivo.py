@@ -620,7 +620,7 @@ def _generar_calculadoras_y_json(dist_dir, cfg, base_url, urls_sitemap, tarjetas
 
 
 def _regenerar_portada_y_sitemap(dist_dir):
-    base_url = "https://v3digitales.github.io/observatorio-tecnico"
+    base_url = "https://observatoriotecnico.online"
     cfg = _cargar_config_monetizacion()
     nichos_dist = sorted(
         d for d in os.listdir(dist_dir)
@@ -730,7 +730,7 @@ def generar_y_desplegar_nicho(nicho, client_groq=None, desplegar=True, categoria
         "categoria": cat,
         "carpeta": carpeta,
         "paginas": 1 + len(productos),
-        "url": f"https://v3digitales.github.io/observatorio-tecnico/{nicho_slug}/",
+        "url": f"https://observatoriotecnico.online/{nicho_slug}/",
         "estado_deploy": "Generado en raíz para GitHub Pages",
     }
 
