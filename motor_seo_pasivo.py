@@ -23,6 +23,7 @@ CONFIG_PASIVO_PATH = os.path.join(JARVIS_DIR, "config_pasivo.json")
 COLA_DINAMICA_PATH = os.path.join(SITIOS_DIR, "cola_nichos_dinamica.json")
 
 BASE_URL = "https://observatoriotecnico.online"
+CONTACT_EMAIL = "v3digitales.oficial@gmail.com"
 ADSENSE_CLIENT_DEFAULT = "ca-pub-5933333162299846"
 GSC_VERIFICATION = "Z4A5AzCZHeOoo9s0MCCaB2wW8SJwiM8VN06BLZKnc_c"
 FECHA_ACTUALIZACION = "06 dic 2026"
@@ -503,7 +504,7 @@ def _render_footer(prefix, amazon_tag):
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Observatorio Técnico (observatoriotecnico.online). Contacto: contacto@observatoriotecnico.online</span>
+        <span>© 2026 Observatorio Técnico (observatoriotecnico.online). Contacto: {CONTACT_EMAIL}</span>
         <span>En calidad de Afiliado de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos aplicables (tag: {esc(amazon_tag)}).</span>
       </div>
     </div>
@@ -521,9 +522,9 @@ def _render_footer(prefix, amazon_tag):
   <script src="{prefix}/assets/editorial.js"></script>"""
 
 
-def _widget_micro_herramienta(categoria):
-    cat = _normalizar_categoria(categoria)
-    if cat == "Electrónica":
+def _widget_micro_herramienta(nicho_slug, categoria):
+    slug = (nicho_slug or "").lower()
+    if slug == "baterias-9v-6f22-multimetro-vc830l":
         return """
         <section class="card">
           <span class="badge">Herramienta de Taller</span>
@@ -542,7 +543,7 @@ def _widget_micro_herramienta(categoria):
             }
           </script>
         </section>"""
-    if cat == "Home Studio":
+    if slug in ("interfaz-audio-usb-behringer-umc204hd-home", "microfono-condensador-xlr-behringer-c1-pod", "brazo-articulado-microfono-filtro-antipop-"):
         return """
         <section class="card">
           <span class="badge">Ajuste de Estudio</span>
@@ -568,7 +569,7 @@ def _widget_micro_herramienta(categoria):
             }
           </script>
         </section>"""
-    if cat == "Gimnasio y Fitness":
+    if slug in ("cinturon-lastre-calistenia-dominadas-fondo", "mancuernas-ajustables-entrenamiento-casa", "munequeras-powerlifting-entrenamiento-fuer", "straps-levantamiento-pesas-gimnasio-agarre"):
         return """
         <section class="card">
           <span class="badge">Cálculo de Entrenamiento</span>
@@ -597,7 +598,7 @@ def _render_pagina_pilar(nicho_slug, datos, amazon_tag, adsense_client):
     canonical = f"{BASE_URL}/{nicho_slug}/"
     productos = datos.get("productos", [])
     modalidades = datos.get("modalidades_tabla", [])
-    widget_html = _widget_micro_herramienta(cat)
+    widget_html = _widget_micro_herramienta(nicho_slug, cat)
 
     intro_html = "".join(f"<p style='font-size:16px;color:var(--text-muted);margin:0 0 14px;'>{esc(p)}</p>" for p in datos.get("intro", [datos.get("resumen", "")]))
 
@@ -628,7 +629,7 @@ def _render_pagina_pilar(nicho_slug, datos, amazon_tag, adsense_client):
               <td><span class="badge">{esc(p.get('veredicto', ''))}</span></td>
               <td class="font-mono" style="font-weight:700;">{punt:.1f} / 10</td>
               <td>{esc(p.get('gama', 'Recomendado'))}</td>
-              <td style="text-align:right;"><a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio en Amazon.es</a></td>
+              <td style="text-align:right;"><a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a></td>
             </tr>"""
 
             pros_li = "".join(f"<li>+ {esc(x)}</li>" for x in p.get("pros", []))
@@ -648,7 +649,7 @@ def _render_pagina_pilar(nicho_slug, datos, amazon_tag, adsense_client):
                 <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);">{contras_li}</ul></div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a>
+                <a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a>
                 <a href="{esc(p_url)}" class="btn-sec">Ver ficha técnica completa</a>
               </div>
             </article>"""
@@ -783,7 +784,7 @@ def _render_pagina_producto(p, nicho_slug, nicho_titulo, datos, otros_productos,
         <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;">{contras_li}</ul></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a>
+        <a href="{esc(amz_url)}" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a>
         <a href="./index.html" class="btn-sec">Volver a la comparativa completa</a>
       </div>
     </section>
@@ -854,6 +855,7 @@ CALCULADORAS_CATALOGO = [
         "slug": "calculadora-awg-mm2-amperaje",
         "titulo": "Calculadora de calibre AWG a mm² y amperaje máximo",
         "categoria": "Calculadoras Técnicas",
+        "cover": "calc-awg.svg",
         "desc": "Convierte calibres AWG a sección en mm² y estima el amperaje seguro en conductores de cobre.",
         "herramientas": [
             ("Crimpadora de terminales y punteras", "crimpadora terminales cable electronica"),
@@ -884,6 +886,7 @@ CALCULADORAS_CATALOGO = [
         "slug": "calculadora-1rm-discos-barra",
         "titulo": "Calculadora de fuerza 1RM y reparto de discos en barra olímpica",
         "categoria": "Calculadoras Técnicas",
+        "cover": "calc-1rm.svg",
         "desc": "Calcula tu repetición máxima y los discos exactos por cada lado en barra olímpica de 20 kg.",
         "herramientas": [
             ("Cinturón de palanca Powerlifting", "cinturon palanca powerlifting"),
@@ -913,6 +916,7 @@ CALCULADORAS_CATALOGO = [
         "slug": "calculadora-autonomia-baterias-mah-wh",
         "titulo": "Calculadora de autonomía de baterías mAh / Wh y consumo en vatios",
         "categoria": "Calculadoras Técnicas",
+        "cover": "calc-baterias.svg",
         "desc": "Calcula los vatios-hora reales y las horas estimadas de autonomía según la carga conectada.",
         "herramientas": [
             ("Baterías 9V y pilas recargables 18650", "bateria 18650 recargable cargador"),
@@ -941,6 +945,7 @@ CALCULADORAS_CATALOGO = [
         "slug": "calculadora-ganancia-snr-audio",
         "titulo": "Calculadora de ganancia y relación señal/ruido (SNR) para home studio",
         "categoria": "Calculadoras Técnicas",
+        "cover": "calc-snr.svg",
         "desc": "Estima el margen dinámico y el ajuste de ganancia para micrófonos de condensador e interfaces USB.",
         "herramientas": [
             ("Interfaz USB Behringer UMC204HD", "Behringer UMC204HD interfaz audio usb"),
@@ -1013,7 +1018,7 @@ def _generar_calculadoras_y_json(dist_dir, cfg, base_url, urls_sitemap, tarjetas
         tarjetas_portada_extra.append(f"""
         <a href="./calculadoras/{esc(c['slug'])}.html" class="blog-card">
           <div class="blog-thumb">
-            <img src="./assets/covers/calculadoras.svg" alt="{esc(c['titulo'])}" loading="lazy" />
+            <img src="./assets/covers/{esc(c['cover'])}" alt="{esc(c['titulo'])}" loading="lazy" />
             <span class="badge badge-overlay">Calculadora</span>
           </div>
           <div class="blog-body">
@@ -1066,12 +1071,12 @@ def _generar_paginas_legales(dist_dir, cfg, base_url, urls_sitemap):
             "contacto.html",
             "Contacto | Observatorio Técnico",
             "Contacta con la redacción de Observatorio Técnico para correcciones técnicas, consultas editoriales o avisos legales.",
-            """
+            f"""
             <article class="card">
               <span class="badge">Redacción</span>
               <h1 style="margin:12px 0 12px;font-size:clamp(26px,3.6vw,38px);">Contacto editorial</h1>
               <p style="color:var(--text-muted);font-size:16px;">
-                Si detectas algún dato técnico que requiera actualización, tienes sugerencias para nuevas calculadoras o deseas contactar por motivos legales o de colaboración editorial, escríbenos directamente a <a href="mailto:contacto@observatoriotecnico.online" style="color:var(--accent);font-weight:700;">contacto@observatoriotecnico.online</a> o utiliza el siguiente formulario:
+                Si detectas algún dato técnico que requiera actualización, tienes sugerencias para nuevas calculadoras o deseas contactar por motivos legales o de colaboración editorial, escríbenos directamente a <a href="mailto:{CONTACT_EMAIL}" style="color:var(--accent);font-weight:700;">{CONTACT_EMAIL}</a> o utiliza el siguiente formulario:
               </p>
               <form id="ot-contact-form" style="display:grid;gap:14px;margin-top:20px;">
                 <div class="grid-2">
@@ -1090,12 +1095,12 @@ def _generar_paginas_legales(dist_dir, cfg, base_url, urls_sitemap):
                 </label>
                 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                   <button type="submit" class="btn-primary">Enviar mensaje</button>
-                  <a href="mailto:contacto@observatoriotecnico.online" class="btn-sec">Abrir cliente de correo</a>
+                  <a href="mailto:{CONTACT_EMAIL}" class="btn-sec">Abrir cliente de correo</a>
                 </div>
                 <div id="cf-feedback" class="calc-output" style="display:none;"></div>
               </form>
               <script>
-                document.getElementById('ot-contact-form').addEventListener('submit', function(e){
+                document.getElementById('ot-contact-form').addEventListener('submit', function(e){{
                   e.preventDefault();
                   var n=document.getElementById('cf-name').value.trim();
                   var em=document.getElementById('cf-email').value.trim();
@@ -1103,9 +1108,9 @@ def _generar_paginas_legales(dist_dir, cfg, base_url, urls_sitemap):
                   var m=document.getElementById('cf-msg').value.trim();
                   var fb=document.getElementById('cf-feedback');
                   fb.style.display='block';
-                  fb.textContent='Mensaje preparado para contacto@observatoriotecnico.online. Si no se abre tu gestor de correo automáticamente, escríbenos directamente a esa dirección.';
-                  window.location.href='mailto:contacto@observatoriotecnico.online?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent('De: '+n+' ('+em+')\n\n'+m);
-                });
+                  fb.textContent='Mensaje preparado para {CONTACT_EMAIL}. Si no se abre tu gestor de correo automáticamente, escríbenos directamente a esa dirección.';
+                  window.location.href='mailto:{CONTACT_EMAIL}?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent('De: '+n+' ('+em+')\\n\\n'+m);
+                }});
               </script>
             </article>""",
         ),
@@ -1121,7 +1126,7 @@ def _generar_paginas_legales(dist_dir, cfg, base_url, urls_sitemap):
               <ul style="color:var(--text-muted);display:grid;gap:8px;padding-left:18px;">
                 <li><strong>Sitio web:</strong> <code>https://observatoriotecnico.online</code></li>
                 <li><strong>Proyecto editorial:</strong> Observatorio Técnico (V3 Digitales)</li>
-                <li><strong>Correo electrónico de contacto:</strong> <code>contacto@observatoriotecnico.online</code></li>
+                <li><strong>Correo electrónico de contacto:</strong> <code>{CONTACT_EMAIL}</code></li>
               </ul>
               <h2 style="font-size:20px;margin:22px 0 8px;">1. Objeto y contenido informativo</h2>
               <p style="color:var(--text-muted);">Observatorio Técnico ofrece análisis comparativos, guías de compra y calculadoras orientativas con finalidad meramente informativa. Las especificaciones pueden ser actualizadas por los respectivos fabricantes sin previo aviso.</p>
@@ -1141,7 +1146,7 @@ def _generar_paginas_legales(dist_dir, cfg, base_url, urls_sitemap):
               <h1 style="margin:12px 0 12px;font-size:clamp(26px,3.6vw,38px);">Política de Privacidad</h1>
               <p style="color:var(--text-muted);">De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), te informamos sobre cómo tratamos los datos personales en <strong>Observatorio Técnico</strong> (<code>observatoriotecnico.online</code>).</p>
               <h2 style="font-size:20px;margin:22px 0 8px;">1. Responsable y contacto</h2>
-              <p style="color:var(--text-muted);">Para cualquier consulta relacionada con privacidad o ejercicio de derechos (acceso, rectificación, supresión, limitación y oposición), puedes escribir a <code>contacto@observatoriotecnico.online</code>.</p>
+              <p style="color:var(--text-muted);">Para cualquier consulta relacionada con privacidad o ejercicio de derechos (acceso, rectificación, supresión, limitación y oposición), puedes escribir a <code>{CONTACT_EMAIL}</code>.</p>
               <h2 style="font-size:20px;margin:22px 0 8px;">2. Publicidad de terceros: Google AdSense y DoubleClick</h2>
               <p style="color:var(--text-muted);">
                 Este sitio web utiliza <strong>Google AdSense</strong> (editor <code>{esc(adsense_client)}</code>) para mostrar anuncios relevantes. Proveedores externos, incluido Google, utilizan cookies (como la cookie de <strong>DoubleClick / DART</strong>) para mostrar anuncios basados en las visitas anteriores de un usuario a este sitio web o a otros sitios web.
@@ -1257,7 +1262,17 @@ def _regenerar_portada_y_sitemap(dist_dir):
     urls_sitemap = [f"{BASE_URL}/"]
     sitemap_json = []
     tarjetas_portada = ""
+    tarjetas_destacadas = ""
     total_productos = 0
+    counts_by_cat = {slug: 0 for _, slug, _, _ in CATEGORIAS_INFO if slug != "calculadoras"}
+    featured_slugs = {
+        "kit-destornilladores-precision-moviles-por",
+        "interfaz-audio-usb-behringer-umc204hd-home",
+        "mancuernas-ajustables-entrenamiento-casa",
+        "purificadores-aire-hogar-consumo-electrico",
+        "monitores-ultrawide-productividad-programa",
+        "sillas-ergonomicas-espalda-teletrabajo",
+    }
 
     for d in nichos_dist:
         nicho_path = os.path.join(dist_dir, d)
@@ -1283,6 +1298,7 @@ def _regenerar_portada_y_sitemap(dist_dir):
             num_prods = len([f for f in os.listdir(nicho_path) if f.endswith(".html") and f != "index.html"])
         total_productos += num_prods
         cat_slug = next((s for n, s, _, _ in CATEGORIAS_INFO if n == cat), "tecnologia-productividad")
+        counts_by_cat[cat_slug] = counts_by_cat.get(cat_slug, 0) + 1
 
         url_guia = f"{BASE_URL}/{d}/"
         urls_sitemap.append(url_guia)
@@ -1291,7 +1307,7 @@ def _regenerar_portada_y_sitemap(dist_dir):
             if fn.endswith(".html") and fn != "index.html":
                 urls_sitemap.append(f"{BASE_URL}/{d}/{fn}")
 
-        tarjetas_portada += f"""
+        card_html = f"""
         <a href="./{esc(d)}/" class="blog-card" data-guide-card data-cat="{esc(cat_slug)}" data-search="{esc(titulo + ' ' + cat + ' ' + resumen)}">
           <div class="blog-thumb">
             <img src="./assets/covers/{esc(cover)}" alt="{esc(titulo)}" loading="lazy" />
@@ -1306,6 +1322,23 @@ def _regenerar_portada_y_sitemap(dist_dir):
             </div>
           </div>
         </a>"""
+        tarjetas_portada += card_html
+        if d in featured_slugs:
+            tarjetas_destacadas += f"""
+        <a href="./{esc(d)}/" class="blog-card">
+          <div class="blog-thumb">
+            <img src="./assets/covers/{esc(cover)}" alt="{esc(titulo)}" loading="lazy" />
+            <span class="badge badge-overlay">{esc(cat)}</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">{esc(titulo)}</h3>
+            <p class="blog-excerpt">{esc(resumen)}</p>
+            <div class="blog-meta">
+              <span class="blog-author">Guía recomendada</span>
+              <span>{esc(lectura)} →</span>
+            </div>
+          </div>
+        </a>"""
 
     tarjetas_calc = []
     sitemap_json.extend(_generar_calculadoras_y_json(dist_dir, cfg, BASE_URL, urls_sitemap, tarjetas_calc))
@@ -1314,6 +1347,33 @@ def _regenerar_portada_y_sitemap(dist_dir):
     with open(os.path.join(dist_dir, "sitemap_urls.json"), "w", encoding="utf-8") as fj:
         json.dump(sitemap_json, fj, ensure_ascii=False, indent=2)
 
+    areas_html = ""
+    for nombre, slug, desc, _ in CATEGORIAS_INFO:
+        icon = _ICONS_SVG.get(slug, "")
+        if slug == "calculadoras":
+            cnt_txt = f"{len(CALCULADORAS_CATALOGO)} herramientas"
+            areas_html += f"""
+        <a href="#calculadoras" class="area-card">
+          <div class="area-card-top">
+            <span class="dropdown-icon">{icon}</span>
+            <span class="badge">{cnt_txt}</span>
+          </div>
+          <h3>{esc(nombre)}</h3>
+          <p>{esc(desc)}</p>
+        </a>"""
+        else:
+            cnt = counts_by_cat.get(slug, 0)
+            cnt_txt = f"{cnt} guías" if cnt != 1 else "1 guía"
+            areas_html += f"""
+        <a href="#catalogo" class="area-card" data-cat-jump="{esc(slug)}">
+          <div class="area-card-top">
+            <span class="dropdown-icon">{icon}</span>
+            <span class="badge">{cnt_txt}</span>
+          </div>
+          <h3>{esc(nombre)}</h3>
+          <p>{esc(desc)}</p>
+        </a>"""
+
     pills_html = '<button type="button" class="pill-btn active" data-cat-filter="all">Todas</button>'
     for nombre, slug, _, _ in CATEGORIAS_INFO:
         if slug != "calculadoras":
@@ -1321,11 +1381,11 @@ def _regenerar_portada_y_sitemap(dist_dir):
 
     faqs_portada = [
         ("¿Cómo seleccionamos y analizamos los productos de cada guía?", "Partimos de necesidades reales en España (taller electrónico, estudio de audio, entrenamiento y hogar), comparando tolerancias, repuestos y compatibilidad europea antes de redactar cada tabla."),
-        ("¿Por qué no publicamos precios fijos en euros?", "El precio de venta y los descuentos cambian a diario. Enlazamos directamente con Amazon.es para que consultes siempre el importe actualizado sin cifras desfasadas."),
+        ("¿Por qué no publicamos precios fijos en euros?", "El precio de venta y los descuentos cambian a diario. Enlazamos directamente a la ficha y ofertas actualizadas de cada modelo concreto en Amazon.es para evitar cifras desfasadas."),
         ("¿Cómo se financia Observatorio Técnico?", "A través de publicidad contextual de Google AdSense y enlaces de afiliado de Amazon España (v3digitales-21). Ninguna marca paga por alterar nuestras valoraciones técnicas."),
         ("¿Cada cuánto se actualizan las guías y calculadoras?", "Revisamos periódicamente las especificaciones, retiramos contenido obsoleto y ampliamos las herramientas de cálculo según las consultas recibidas."),
         ("¿Las calculadoras técnicas funcionan sin registro?", "Sí. Todas nuestras calculadoras (AWG a mm², 1RM, autonomía de baterías y SNR de audio) se ejecutan directamente en tu navegador sin enviar datos a terceros."),
-        ("¿Cómo puedo comunicar una corrección técnica?", "Puedes escribir en cualquier momento a contacto@observatoriotecnico.online o utilizar el formulario de nuestra página de Contacto."),
+        ("¿Cómo puedo comunicar una corrección técnica?", f"Puedes escribir en cualquier momento a {CONTACT_EMAIL} o utilizar el formulario de nuestra página de Contacto."),
     ]
     faq_portada_html = _render_faq_doble_columna(faqs_portada, "Transparencia editorial, metodología de pruebas y funcionamiento del portal.")
 
@@ -1337,30 +1397,67 @@ def _regenerar_portada_y_sitemap(dist_dir):
   <main class="wrap">
     <section class="hero">
       <span class="badge">Revista Técnica Independiente · España</span>
-      <h1>Análisis técnicos y comparativas sin ruido comercial</h1>
-      <p>Guías prácticas de electrónica, audio para home studio, equipamiento de fuerza, eficiencia energética y herramientas interactivas redactadas con criterios objetivos de compra.</p>
-      <div class="article-meta-bar" style="margin-top:0;">
-        <span class="font-mono"><strong id="guides-visible-count">{len(nichos_dist)}</strong> guías activas</span>
-        <span>·</span>
-        <span>{len(CALCULADORAS_CATALOGO)} calculadoras técnicas</span>
-        <span>·</span>
-        <span>Actualizado: {FECHA_ACTUALIZACION}</span>
+      <h1>Análisis técnicos claros para elegir mejor tu equipamiento</h1>
+      <p>Comparativas con modelos reales de electrónica, audio home studio, entrenamiento y eficiencia en el hogar, acompañadas de calculadoras técnicas gratuitas.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;">
+        <a href="#catalogo" class="btn-primary">Explorar Guías ({len(nichos_dist)})</a>
+        <a href="#calculadoras" class="btn-sec">Calculadoras Técnicas ({len(CALCULADORAS_CATALOGO)})</a>
       </div>
-      <div class="filter-pills" id="catalogo">{pills_html}</div>
+      <div class="article-meta-bar" style="margin-top:0;">
+        <span>Actualizado: {FECHA_ACTUALIZACION}</span>
+        <span>·</span>
+        <span>Sin precios estáticos inventados</span>
+      </div>
     </section>
 
-    <section aria-label="Listado de guías técnicas">
+    <section id="areas-tematicas" aria-label="Mapa de áreas temáticas">
+      <div class="section-head">
+        <div>
+          <span class="badge">Mapa de Áreas</span>
+          <h2>¿Qué encontrarás en Observatorio Técnico?</h2>
+          <p>Elige un bloque temático para ir directo a las guías comparativas de tu interés.</p>
+        </div>
+      </div>
+      <div class="areas-grid">{areas_html}</div>
+    </section>
+
+    <section aria-label="Guías destacadas para empezar">
+      <div class="section-head">
+        <div>
+          <span class="badge">Selección Editorial</span>
+          <h2>Guías destacadas para empezar</h2>
+          <p>Seis comparativas clave por su utilidad práctica en taller, estudio, hogar y entrenamiento.</p>
+        </div>
+      </div>
+      <div class="blog-grid">{tarjetas_destacadas}</div>
+    </section>
+
+    <section id="catalogo" aria-label="Catálogo completo de guías">
+      <div class="section-head">
+        <div>
+          <span class="badge">Archivo Completo</span>
+          <h2>Catálogo completo de guías (<span id="guides-visible-count">{len(nichos_dist)}</span>)</h2>
+          <p>Filtra por categoría o busca un equipo concreto para consultar su tabla comparativa.</p>
+        </div>
+        <div class="nav-search" style="min-width:240px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" placeholder="Filtrar catálogo..." aria-label="Filtrar catálogo de guías" data-guide-search />
+        </div>
+      </div>
+      <div class="filter-pills" style="margin-bottom:20px;">{pills_html}</div>
       <div class="blog-grid" id="guides-grid">{tarjetas_portada}</div>
       <div id="guides-empty" class="card" style="display:none;text-align:center;margin-top:20px;">
         <p style="margin:0;color:var(--text-muted);">No hay guías que coincidan con tu búsqueda actual.</p>
       </div>
     </section>
 
-    <section id="calculadoras" style="margin-top:46px;">
-      <div class="faq-header">
-        <span class="badge">Utilidades Interactivas</span>
-        <h2>Calculadoras técnicas gratuitas</h2>
-        <p>Herramientas rápidas de cálculo para taller electrónico, estudio de sonido y entrenamiento de fuerza.</p>
+    <section id="calculadoras" style="margin-top:48px;">
+      <div class="section-head">
+        <div>
+          <span class="badge">Utilidades Interactivas</span>
+          <h2>Calculadoras Técnicas Gratuitas</h2>
+          <p>Herramientas rápidas de cálculo para calibre AWG, fuerza 1RM, autonomía de baterías y ganancia SNR.</p>
+        </div>
       </div>
       <div class="blog-grid">{"".join(tarjetas_calc)}</div>
     </section>

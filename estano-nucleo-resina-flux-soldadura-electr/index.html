@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estaño con núcleo de resina y flux para soldadura electrónica: comparativa | Observatorio Técnico</title>
-  <meta name="description" content="Comparativa de aleaciones Sn63/Pb37 y sin plomo SAC305 en diámetros de 0,5 mm a 0,8 mm con núcleo de flux colofonia para placas SMD y THT." />
+  <title>Estaño con núcleo de resina y flux para soldadura: guía | Observatorio Técnico</title>
+  <meta name="description" content="Comparativa de aleaciones sin plomo SAC305 y Sn99Cu1 con núcleo de flux colofonia en diámetros de 0,5 a 0,7 mm para placas." />
   <link rel="canonical" href="https://observatoriotecnico.online/estano-nucleo-resina-flux-soldadura-electr/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="Observatorio Técnico" />
-  <meta property="og:title" content="Estaño con núcleo de resina y flux para soldadura electrónica: comparativa | Observatorio Técnico" />
-  <meta property="og:description" content="Comparativa de aleaciones Sn63/Pb37 y sin plomo SAC305 en diámetros de 0,5 mm a 0,8 mm con núcleo de flux colofonia para placas SMD y THT." />
+  <meta property="og:title" content="Estaño con núcleo de resina y flux para soldadura: guía | Observatorio Técnico" />
+  <meta property="og:description" content="Comparativa de aleaciones sin plomo SAC305 y Sn99Cu1 con núcleo de flux colofonia en diámetros de 0,5 a 0,7 mm para placas." />
   <meta property="og:url" content="https://observatoriotecnico.online/estano-nucleo-resina-flux-soldadura-electr/" />
   <meta name="google-adsense-account" content="ca-pub-5933333162299846" />
   <meta name="google-site-verification" content="Z4A5AzCZHeOoo9s0MCCaB2wW8SJwiM8VN06BLZKnc_c" />
@@ -146,8 +146,8 @@
 
     <header class="article-header">
       <span class="badge">Electrónica</span>
-      <h1 style="font-size:clamp(26px,3.8vw,38px);margin:12px 0 12px;">Estaño con núcleo de resina y flux para soldadura electrónica: comparativa</h1>
-      <p style="font-size:18px;color:var(--text-muted);margin:0;">Comparativa de aleaciones Sn63/Pb37 y sin plomo SAC305 en diámetros de 0,5 mm a 0,8 mm con núcleo de flux colofonia para placas SMD y THT.</p>
+      <h1 style="font-size:clamp(26px,3.8vw,38px);margin:12px 0 12px;">Estaño con núcleo de resina y flux para soldadura: guía</h1>
+      <p style="font-size:18px;color:var(--text-muted);margin:0;">Comparativa de aleaciones sin plomo SAC305 y Sn99Cu1 con núcleo de flux colofonia en diámetros de 0,5 a 0,7 mm para placas.</p>
       <div class="article-meta-bar">
         <strong style="color:var(--text);">Equipo Observatorio Técnico</strong>
         <span>·</span>
@@ -159,27 +159,10 @@
 
     <section class="card">
       <h2 style="font-size:20px;margin-bottom:10px;">Introducción práctica</h2>
-      <p style='font-size:16px;color:var(--text-muted);margin:0 0 14px;'>Muchas soldaduras frías y puentes entre pines no se deben al soldador, sino a una aleación de baja pureza o un flux agotado que no moja el cobre de la placa. Elegir bien el diámetro del hilo marca la diferencia entre reparar un conector USB-C o levantar la pista.</p><p style='font-size:16px;color:var(--text-muted);margin:0 0 14px;'>Comparamos bobinas de 0,6 mm y 0,8 mm, aleaciones eutécticas frente a opciones sin plomo RoHS y jeringas de flux en gel no-clean.</p>
+      <p style='font-size:16px;color:var(--text-muted);margin:0 0 14px;'>Muchas soldaduras frías y puentes entre pines no se deben al soldador, sino a una aleación de baja pureza o a un flux que no limpia el óxido del cobre.</p><p style='font-size:16px;color:var(--text-muted);margin:0 0 14px;'>Comparamos tres consumibles de marcas europeas y americanas contrastadas en reparación electrónica.</p>
     </section>
 
     
-        <section class="card">
-          <span class="badge">Herramienta de Taller</span>
-          <h2 style="margin:10px 0 6px;font-size:20px;">Calculadora de caída de tensión y escala VC830L</h2>
-          <p style="font-size:14px;color:var(--text-muted);margin:0 0 16px;">Calcula V = I × R y verifica al instante qué escala seleccionar en tu multímetro digital.</p>
-          <div class="grid-3">
-            <label style="font-size:13px;font-weight:600;">Corriente I (Amperios)<input id="mh-i" type="number" step="0.01" value="0.5" oninput="calcElec()" class="inp"/></label>
-            <label style="font-size:13px;font-weight:600;">Resistencia R (Ohmios)<input id="mh-r" type="number" step="0.1" value="10" oninput="calcElec()" class="inp"/></label>
-            <div><span style="font-size:13px;font-weight:600;display:block;">Tensión esperada</span><div id="mh-out" class="calc-output font-mono">5.00 V · Escala DCV 20V</div></div>
-          </div>
-          <script>
-            function calcElec(){
-              const i=parseFloat(document.getElementById('mh-i').value||0), r=parseFloat(document.getElementById('mh-r').value||0), v=i*r;
-              const esc = v<=0.2?'DCV 200mV':v<=2?'DCV 2000mV':v<=20?'DCV 20V':v<=200?'DCV 200V':'DCV 1000V';
-              document.getElementById('mh-out').textContent = v.toFixed(2)+' V · Escala '+esc;
-            }
-          </script>
-        </section>
     
         <section>
           <h2 style="font-size:24px;margin-bottom:14px;">Tabla comparativa rápida</h2>
@@ -188,25 +171,25 @@
               <thead><tr><th>Modelo</th><th>Veredicto</th><th>Puntuación</th><th>Gama</th><th style="text-align:right;">Disponibilidad</th></tr></thead>
               <tbody>
             <tr>
-              <td><a href="./seleccion-estandar-estano-nucleo-resina-fl.html" style="font-weight:700;color:var(--accent);">Bobina Estaño Electrónica 0,8 mm con Núcleo de Resina</a></td>
+              <td><a href="./seleccion-estandar-estano-nucleo-resina-fl.html" style="font-weight:700;color:var(--accent);">Stannol Kristall 400 Sin Plomo (Sn99Cu1, 0,7 mm)</a></td>
               <td><span class="badge">Mejor Calidad-Precio</span></td>
-              <td class="font-mono" style="font-weight:700;">9.3 / 10</td>
-              <td>Gama Media</td>
-              <td style="text-align:right;"><a href="https://www.amazon.es/s?k=estano+soldar+electronica+nucleo+resina+0.8mm+calidad+precio&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio en Amazon.es</a></td>
+              <td class="font-mono" style="font-weight:700;">9.2 / 10</td>
+              <td>Taller General</td>
+              <td style="text-align:right;"><a href="https://www.amazon.es/s?k=Stannol+Kristall+400+estano+soldar+0.7mm&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a></td>
             </tr>
             <tr>
-              <td><a href="./referencia-popular-estano-nucleo-resina-fl.html" style="font-weight:700;color:var(--accent);">Estaño Fino 0,5 mm Sin Plomo SAC305 Alta Pureza</a></td>
-              <td><span class="badge">Top Ventas</span></td>
-              <td class="font-mono" style="font-weight:700;">9.0 / 10</td>
-              <td>Más Vendido</td>
-              <td style="text-align:right;"><a href="https://www.amazon.es/s?k=estano+soldar+electronica+nucleo+resina+0.8mm+profesional&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio en Amazon.es</a></td>
+              <td><a href="./referencia-popular-estano-nucleo-resina-fl.html" style="font-weight:700;color:var(--accent);">Felder ISO-Core Clear SAC305 (0,5 mm)</a></td>
+              <td><span class="badge">Mejor Precisión SMD</span></td>
+              <td class="font-mono" style="font-weight:700;">9.5 / 10</td>
+              <td>SMD / Placas</td>
+              <td style="text-align:right;"><a href="https://www.amazon.es/s?k=Felder+ISO-Core+Clear+SAC305+0.5mm&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a></td>
             </tr>
             <tr>
-              <td><a href="./edicion-avanzada-estano-nucleo-resina-flux.html" style="font-weight:700;color:var(--accent);">Kit Soldadura SMD: Estaño Fino + Jeringa Flux No-Clean</a></td>
-              <td><span class="badge">Mejor Gama Alta</span></td>
-              <td class="font-mono" style="font-weight:700;">9.6 / 10</td>
-              <td>Gama Alta</td>
-              <td style="text-align:right;"><a href="https://www.amazon.es/s?k=estano+soldar+electronica+nucleo+resina+0.8mm+alta+gama&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio en Amazon.es</a></td>
+              <td><a href="./edicion-avanzada-estano-nucleo-resina-flux.html" style="font-weight:700;color:var(--accent);">MG Chemicals Flux en Jeringa No-Clean 8341</a></td>
+              <td><span class="badge">Complemento Esencial</span></td>
+              <td class="font-mono" style="font-weight:700;">9.4 / 10</td>
+              <td>Flux Gel SMD</td>
+              <td style="text-align:right;"><a href="https://www.amazon.es/s?k=MG+Chemicals+8341+flux+jeringa+no-clean&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a></td>
             </tr></tbody>
             </table>
           </div>
@@ -214,60 +197,60 @@
     
         <section style="margin-bottom:28px;">
           <h2 style="font-size:24px;margin-bottom:14px;">Criterios objetivos de compra y evaluación</h2>
-          <div class="grid-3"><div class='card' style='margin-bottom:0;padding:18px;'><h3 style='font-size:16px;margin-bottom:6px;color:var(--accent);'>Diámetro adecuado al trabajo</h3><p style='margin:0;font-size:14px;color:var(--text-muted);'>Usa 0,5–0,6 mm para electrónica SMD y conectores finos; 0,8–1,0 mm para cables y terminales gruesos.</p></div><div class='card' style='margin-bottom:0;padding:18px;'><h3 style='font-size:16px;margin-bottom:6px;color:var(--accent);'>Porcentaje de flux integrado (2 %–2,5 %)</h3><p style='margin:0;font-size:14px;color:var(--text-muted);'>Facilita un mojado rápido sin necesidad constante de flux externo.</p></div><div class='card' style='margin-bottom:0;padding:18px;'><h3 style='font-size:16px;margin-bottom:6px;color:var(--accent);'>Tipo de residuo (Rosin / No-Clean)</h3><p style='margin:0;font-size:14px;color:var(--text-muted);'>El flux no-clean reduce la limpieza posterior con alcohol isopropílico en reparaciones rápidas.</p></div></div>
+          <div class="grid-3"><div class='card' style='margin-bottom:0;padding:18px;'><h3 style='font-size:16px;margin-bottom:6px;color:var(--accent);'>Diámetro según componente</h3><p style='margin:0;font-size:14px;color:var(--text-muted);'>Usa 0,5 mm en pines SMD finos y 0,7–0,8 mm en electrónica general.</p></div><div class='card' style='margin-bottom:0;padding:18px;'><h3 style='font-size:16px;margin-bottom:6px;color:var(--accent);'>Aleación con plata (SAC305)</h3><p style='margin:0;font-size:14px;color:var(--text-muted);'>Fluye mejor y funde a ~217 °C frente a Sn99Cu1 (~227 °C).</p></div><div class='card' style='margin-bottom:0;padding:18px;'><h3 style='font-size:16px;margin-bottom:6px;color:var(--accent);'>Flux No-Clean o Rosin</h3><p style='margin:0;font-size:14px;color:var(--text-muted);'>Reduce residuos corrosivos en la placa tras reparar.</p></div></div>
         </section>
     
             <article class="card">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
                 <div>
                   <span class="badge">Mejor Calidad-Precio</span>
-                  <h3 style="margin-top:10px;margin-bottom:4px;font-size:20px;"><a href="./seleccion-estandar-estano-nucleo-resina-fl.html">Bobina Estaño Electrónica 0,8 mm con Núcleo de Resina</a></h3>
+                  <h3 style="margin-top:10px;margin-bottom:4px;font-size:20px;"><a href="./seleccion-estandar-estano-nucleo-resina-fl.html">Stannol Kristall 400 Sin Plomo (Sn99Cu1, 0,7 mm)</a></h3>
                 </div>
-                <span class="font-mono" style="color:var(--accent);font-weight:700;font-size:15px;">Nota técnica: 9.3 / 10</span>
+                <span class="font-mono" style="color:var(--accent);font-weight:700;font-size:15px;">Nota técnica: 9.2 / 10</span>
               </div>
-              <p style="font-size:15px;color:var(--text-muted);margin:0 0 14px;">Equilibrio sólido entre prestaciones técnicas, materiales duraderos y coste contenido para estano soldar electronica nucleo resina 0.8mm.</p>
+              <p style="font-size:15px;color:var(--text-muted);margin:0 0 14px;">Hilo de soldadura alemán con núcleo de flux halógeno-free (no-clean) muy limpio para reparaciones generales y cables.</p>
               <div class="grid-2" style="font-size:13px;margin:14px 0 18px;">
-                <div class="pros-box"><strong style="color:var(--success);">Puntos fuertes</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>+ Excelente equilibrio durabilidad-coste</li><li>+ Compatibilidad estándar en España</li></ul></div>
-                <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>- Embalaje funcional sin estuche rígido</li><li>- Accesorios básicos</li></ul></div>
+                <div class="pros-box"><strong style="color:var(--success);">Puntos fuertes</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>+ Residuos transparentes mínimos sin corrosión</li><li>+ Buena relación cantidad-calidad en bobina de 100 g</li></ul></div>
+                <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>- Punto de fusión ~227 °C (requiere buena punta térmica)</li><li>- Algo grueso para micro-SMD 0402</li></ul></div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="https://www.amazon.es/s?k=estano+soldar+electronica+nucleo+resina+0.8mm+calidad+precio&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a>
+                <a href="https://www.amazon.es/s?k=Stannol+Kristall+400+estano+soldar+0.7mm&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a>
                 <a href="./seleccion-estandar-estano-nucleo-resina-fl.html" class="btn-sec">Ver ficha técnica completa</a>
               </div>
             </article>
             <article class="card">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
                 <div>
-                  <span class="badge">Top Ventas</span>
-                  <h3 style="margin-top:10px;margin-bottom:4px;font-size:20px;"><a href="./referencia-popular-estano-nucleo-resina-fl.html">Estaño Fino 0,5 mm Sin Plomo SAC305 Alta Pureza</a></h3>
+                  <span class="badge">Mejor Precisión SMD</span>
+                  <h3 style="margin-top:10px;margin-bottom:4px;font-size:20px;"><a href="./referencia-popular-estano-nucleo-resina-fl.html">Felder ISO-Core Clear SAC305 (0,5 mm)</a></h3>
                 </div>
-                <span class="font-mono" style="color:var(--accent);font-weight:700;font-size:15px;">Nota técnica: 9.0 / 10</span>
+                <span class="font-mono" style="color:var(--accent);font-weight:700;font-size:15px;">Nota técnica: 9.5 / 10</span>
               </div>
-              <p style="font-size:15px;color:var(--text-muted);margin:0 0 14px;">Referencia contrastada por su estabilidad en sesiones prolongadas y amplia disponibilidad en España.</p>
+              <p style="font-size:15px;color:var(--text-muted);margin:0 0 14px;">Aleación con 3 % de plata (Sn96.5Ag3.0Cu0.5) en diámetro fino de 0,5 mm para soldar conectores, chips y pads pequeños con mojado rápido.</p>
               <div class="grid-2" style="font-size:13px;margin:14px 0 18px;">
-                <div class="pros-box"><strong style="color:var(--success);">Puntos fuertes</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>+ Amplio historial de fiabilidad</li><li>+ Respuesta estable bajo carga continua</li></ul></div>
-                <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>- Stock variable en campañas puntuales</li><li>- Algo más pesado</li></ul></div>
+                <div class="pros-box"><strong style="color:var(--success);">Puntos fuertes</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>+ Funde más bajo y fluye mejor que Sn99Cu1</li><li>+ Diámetro ideal para electrónica fina</li></ul></div>
+                <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>- Coste mayor por el contenido en plata</li><li>- Conviene limpiar si se acumula resina</li></ul></div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="https://www.amazon.es/s?k=estano+soldar+electronica+nucleo+resina+0.8mm+profesional&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a>
+                <a href="https://www.amazon.es/s?k=Felder+ISO-Core+Clear+SAC305+0.5mm&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a>
                 <a href="./referencia-popular-estano-nucleo-resina-fl.html" class="btn-sec">Ver ficha técnica completa</a>
               </div>
             </article>
             <article class="card">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
                 <div>
-                  <span class="badge">Mejor Gama Alta</span>
-                  <h3 style="margin-top:10px;margin-bottom:4px;font-size:20px;"><a href="./edicion-avanzada-estano-nucleo-resina-flux.html">Kit Soldadura SMD: Estaño Fino + Jeringa Flux No-Clean</a></h3>
+                  <span class="badge">Complemento Esencial</span>
+                  <h3 style="margin-top:10px;margin-bottom:4px;font-size:20px;"><a href="./edicion-avanzada-estano-nucleo-resina-flux.html">MG Chemicals Flux en Jeringa No-Clean 8341</a></h3>
                 </div>
-                <span class="font-mono" style="color:var(--accent);font-weight:700;font-size:15px;">Nota técnica: 9.6 / 10</span>
+                <span class="font-mono" style="color:var(--accent);font-weight:700;font-size:15px;">Nota técnica: 9.4 / 10</span>
               </div>
-              <p style="font-size:15px;color:var(--text-muted);margin:0 0 14px;">Construcción reforzada con tolerancias ajustadas para usuarios exigentes y uso intensivo.</p>
+              <p style="font-size:15px;color:var(--text-muted);margin:0 0 14px;">Flux en pasta gel de precisión para retrabajo SMD y limpieza de puentes con aire caliente o punta cuchillo.</p>
               <div class="grid-2" style="font-size:13px;margin:14px 0 18px;">
-                <div class="pros-box"><strong style="color:var(--success);">Puntos fuertes</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>+ Materiales de primera línea</li><li>+ Mayor vida útil y precisión</li></ul></div>
-                <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>- Inversión excesiva para uso esporádico</li><li>- Requiere espacio dedicado</li></ul></div>
+                <div class="pros-box"><strong style="color:var(--success);">Puntos fuertes</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>+ Aplicación milimétrica con aguja dosificadora</li><li>+ No requiere lavado agresivo tras soldar</li></ul></div>
+                <div class="contras-box"><strong style="color:var(--danger);">Aspectos a mejorar</strong><ul style="padding-left:16px;margin:6px 0 0;color:var(--text);"><li>- Debe almacenarse tapado para que no se seque</li><li>- No sustituye al hilo de aporte</li></ul></div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <a href="https://www.amazon.es/s?k=estano+soldar+electronica+nucleo+resina+0.8mm+alta+gama&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver precio y ofertas en Amazon.es</a>
+                <a href="https://www.amazon.es/s?k=MG+Chemicals+8341+flux+jeringa+no-clean&amp;tag=v3digitales-21" rel="nofollow sponsored noopener" target="_blank" class="btn-amazon">Ver ficha y ofertas en Amazon.es</a>
                 <a href="./edicion-avanzada-estano-nucleo-resina-flux.html" class="btn-sec">Ver ficha técnica completa</a>
               </div>
             </article>
@@ -281,23 +264,23 @@
       <div class="faq-grid">
         <div class="faq-item open">
           <button type="button" class="faq-btn" aria-expanded="true">
-            <span>¿Qué criterio técnico pesa más al elegir en estaño y flux para soldadura electrónica?</span>
+            <span>¿Qué criterio técnico pesa más al elegir en estaño y flux para electrónica?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              <p class="faq-answer">La fiabilidad en uso continuado y la disponibilidad de repuestos en España. Un diámetro de 0,6 mm es el punto más polivalente para reparación de placas y electrónica general.</p>
+              <p class="faq-answer">La fiabilidad en uso continuado y la disponibilidad de repuestos en España. Una bobina de 0,5–0,7 mm con aleación SAC305 ofrece el mejor equilibrio sin plomo.</p>
             </div>
           </div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-btn" aria-expanded="false">
-            <span>¿Por qué no mostramos precios fijos en euros en las tablas de Amazon?</span>
+            <span>¿Por qué no mostramos precios fijos en euros en las tablas?</span>
             <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              <p class="faq-answer">Los importes en tienda cambian a diario según stock y promociones. Enlazamos directamente a la ficha actualizada para evitar datos desfasados.</p>
+              <p class="faq-answer">Los importes en tienda cambian a diario según stock y promociones. Enlazamos directamente a la ficha y ofertas actualizadas de cada modelo concreto.</p>
             </div>
           </div>
         </div>
@@ -366,7 +349,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Observatorio Técnico (observatoriotecnico.online). Contacto: contacto@observatoriotecnico.online</span>
+        <span>© 2026 Observatorio Técnico (observatoriotecnico.online). Contacto: v3digitales.oficial@gmail.com</span>
         <span>En calidad de Afiliado de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos aplicables (tag: v3digitales-21).</span>
       </div>
     </div>

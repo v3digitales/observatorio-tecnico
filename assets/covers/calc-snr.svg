@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FAFAFA"/>
+  <rect x="64" y="56" width="672" height="338" rx="22" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <rect x="115" y="105" width="570" height="175" rx="16" fill="#FDF4FF" stroke="#F5D0FE" stroke-width="1.5"/>
+  <line x1="145" y1="150" x2="655" y2="150" stroke="#A21CAF" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="145" y1="245" x2="655" y2="245" stroke="#18181B" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M150 198Q185 130 220 198T290 198T360 155T430 198T500 140T570 198T640 175" stroke="#A21CAF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <text x="150" y="138" fill="#A21CAF" font-family="monospace" font-size="14" font-weight="700">SEÑAL -12 dBFS</text>
+  <text x="150" y="268" fill="#18181B" font-family="monospace" font-size="14" font-weight="700">RUIDO -78 dBFS</text>
+  <rect x="240" y="305" width="320" height="44" rx="10" fill="#18181B"/>
+  <text x="400" y="333" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="700">SNR EFECTIVA: 66.0 dB</text>
+</svg>

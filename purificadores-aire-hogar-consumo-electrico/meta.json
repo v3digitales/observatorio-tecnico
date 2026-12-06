@@ -1,8 +1,8 @@
 {
-  "titulo": "Purificadores de aire para el hogar y consumo eléctrico: comparativa",
+  "titulo": "Purificadores de aire para el hogar y consumo eléctrico",
   "categoria": "Hogar y Energía",
   "productos": 4,
-  "resumen": "Análisis de purificadores con filtro HEPA H13 verdadero, tasa CADR real, decibelios en modo noche y coste eléctrico anual en funcionamiento continuo.",
+  "resumen": "Análisis de purificadores con filtro HEPA H13 verdadero, tasa CADR real, decibelios nocturnos y consumo en vatios.",
   "cover": "hogar-energia.svg",
   "lectura_min": "7 min"
 }

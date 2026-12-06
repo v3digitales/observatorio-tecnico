@@ -132,6 +132,16 @@
     });
   });
 
+  document.querySelectorAll('[data-cat-jump]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      activeCat = link.getAttribute('data-cat-jump') || 'all';
+      pills.forEach(function (p) {
+        p.classList.toggle('active', p.getAttribute('data-cat-filter') === activeCat);
+      });
+      applyGuideFilter();
+    });
+  });
+
   // 5. Consentimiento de cookies ligero
   var CONSENT_KEY = 'ot_cookie_consent_v1';
   var banner = document.getElementById('cookie-banner');

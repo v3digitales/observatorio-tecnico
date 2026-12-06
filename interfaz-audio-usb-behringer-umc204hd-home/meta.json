@@ -1,8 +1,8 @@
 {
-  "titulo": "Interfaz de audio USB Behringer UMC204HD y alternativas para home studio",
+  "titulo": "Interfaz USB Behringer UMC204HD y alternativas home studio",
   "categoria": "Home Studio",
   "productos": 3,
-  "resumen": "Análisis de interfaces USB con previos limpios, alimentación Phantom +48V, monitorización directa sin latencia y salidas balanceadas TRS.",
+  "resumen": "Análisis de interfaces USB con previos limpios, alimentación Phantom +48V, monitorización directa y salidas balanceadas.",
   "cover": "home-studio.svg",
   "lectura_min": "7 min"
 }

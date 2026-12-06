@@ -1,8 +1,8 @@
 {
-  "titulo": "Calculadoras y medidores de consumo eléctrico en el hogar: guía práctica",
+  "titulo": "Medidores de consumo eléctrico en el hogar: guía práctica",
   "categoria": "Hogar y Energía",
   "productos": 4,
-  "resumen": "Cómo auditar consumos fantasma, medir vatios reales por electrodoméstico y optimizar la potencia contratada en España con enchufes medidores.",
+  "resumen": "Cómo auditar consumos fantasma, medir vatios reales por electrodoméstico y optimizar la potencia contratada con medidores reales.",
   "cover": "hogar-energia.svg",
   "lectura_min": "8 min"
 }
