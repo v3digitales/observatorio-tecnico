@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FDF4FF"/>
+  <path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450" stroke="#F5D0FE" stroke-width="1"/>
+  <rect x="210" y="70" width="380" height="310" rx="22" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <rect x="242" y="102" width="316" height="86" rx="12" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1.5"/>
+  <text x="264" y="156" fill="#18181B" font-family="monospace" font-size="36" font-weight="700">12.48 V</text>
+  <text x="456" y="152" fill="#A21CAF" font-family="sans-serif" font-size="16" font-weight="700">TRUE RMS</text>
+  <circle cx="400" cy="276" r="64" fill="#FDF4FF" stroke="#A21CAF" stroke-width="3"/>
+  <line x1="400" y1="276" x2="438" y2="238" stroke="#A21CAF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="400" cy="276" r="10" fill="#18181B"/>
+  <path d="M90 225H170L195 190H210" stroke="#A21CAF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M590 275H645L670 310H720" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="90" cy="225" r="6" fill="#A21CAF"/>
+  <circle cx="720" cy="310" r="6" fill="#18181B"/>
+</svg>

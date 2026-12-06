@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FAFAFA"/>
+  <rect x="60" y="55" width="680" height="340" rx="24" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+  <path d="M120 225H680" stroke="#F4F4F5" stroke-width="2"/>
+  <path d="M135 225V185M165 225V145M195 225V170M225 225V120M255 225V165M285 225V135M315 225V180" stroke="#D4D4D8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M485 225V180M515 225V135M545 225V165M575 225V120M605 225V170M635 225V145M665 225V185" stroke="#D4D4D8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M135 225V265M165 225V305M195 225V280M225 225V330M255 225V285M285 225V315M315 225V270" stroke="#F5D0FE" stroke-width="6" stroke-linecap="round"/>
+  <path d="M485 225V270M515 225V315M545 225V285M575 225V330M605 225V280M635 225V305M665 225V265" stroke="#F5D0FE" stroke-width="6" stroke-linecap="round"/>
+  <rect x="358" y="102" width="84" height="148" rx="42" fill="#FDF4FF" stroke="#A21CAF" stroke-width="3.5"/>
+  <path d="M332 204C332 241.555 362.445 272 400 272C437.555 272 468 241.555 468 204" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="400" y1="272" x2="400" y2="334" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+  <line x1="358" y1="334" x2="442" y2="334" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+  <line x1="378" y1="150" x2="422" y2="150" stroke="#A21CAF" stroke-width="2.5"/>
+  <line x1="378" y1="172" x2="422" y2="172" stroke="#A21CAF" stroke-width="2.5"/>
+</svg>

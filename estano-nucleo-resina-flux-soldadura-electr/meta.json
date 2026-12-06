@@ -1,1 +1,8 @@
-{"titulo": "Guía técnica y comparativa de estano nucleo resina flux soldadura electronica en España", "categoria": "Electrónica", "productos": 3}
+{
+  "titulo": "Estaño con núcleo de resina y flux para soldadura electrónica: comparativa",
+  "categoria": "Electrónica",
+  "productos": 3,
+  "resumen": "Comparativa de aleaciones Sn63/Pb37 y sin plomo SAC305 en diámetros de 0,5 mm a 0,8 mm con núcleo de flux colofonia para placas SMD y THT.",
+  "cover": "electronica.svg",
+  "lectura_min": "6 min"
+}

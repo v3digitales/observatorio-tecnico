@@ -1,1 +1,8 @@
-{"titulo": "Guía técnica y comparativa de malla desoldadora cobre reparacion placas en España", "categoria": "Electrónica", "productos": 3}
+{
+  "titulo": "Malla desoldadora de cobre para reparación de placas electrónicas: guía",
+  "categoria": "Electrónica",
+  "productos": 3,
+  "resumen": "Cómo elegir trenza de cobre desoldadora impregnada en flux por ancho (1,5 a 3,5 mm) para limpiar pads SMD y retirar componentes sin dañar pistas.",
+  "cover": "electronica.svg",
+  "lectura_min": "5 min"
+}
