@@ -96,7 +96,7 @@ GUIAS_CURADAS = {
     "bascula-precision-cocina-macros-fitia": {
         "titulo": "Báscula de precisión para cocina y macros: comparativa",
         "categoria": "Gimnasio y Fitness",
-        "cover": "gimnasio.svg",
+        "cover": "bascula.svg",
         "lectura_min": "6 min",
         "resumen": "Comparativa de básculas digitales con resolución de 0,1 g a 1 g, función tara rápida y plato estable para pesaje diario de macros.",
         "intro": [
@@ -122,9 +122,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "referencia-popular-bascula-precision-cocin.html",
-                "B009GPJMOU",
-                "Top Ventas", 9.1, "Especializada 0,1 g",
                 "Hario V60 Drip Scale VSTN-2000B",
+                "Top Ventas", 9.1, "Especializada 0,1 g",
+                "B009GPJMOU",
                 "Referencia en precisión de 0,1 g hasta 200 g y temporizador integrado, muy valorada tanto para control estricto de macros como para café de filtro.",
                 ["Precisión real de 0,1 g en el tramo bajo", "Temporizador integrado y respuesta limpia"],
                 ["Capacidad máxima limitada a 2 kg", "Cuerpo plástico que conviene proteger del calor directo"],
@@ -132,9 +132,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "edicion-avanzada-bascula-precision-cocina-.html",
-                "B0CLV54SNJ",
-                "Mejor Gama Alta", 9.6, "Gama Alta USB-C",
                 "Timemore Black Mirror Basic 2.0",
+                "Mejor Gama Alta", 9.6, "Gama Alta USB-C",
+                "B0CLV54SNJ",
                 "Célula de carga de respuesta instantánea (0,1 g hasta 2 kg), batería recargable por USB-C y almohadilla de silicona térmica extraíble.",
                 ["Lectura prácticamente instantánea de 0,1 g", "Batería recargable USB-C y pad térmico incluido"],
                 ["Precio superior frente a básculas convencionales de cocina", "Pantalla LED oculta que requiere encenderse para leer"],
@@ -243,7 +243,7 @@ GUIAS_CURADAS = {
     "cafeteras-superautomaticas-ahorro-cafe-ofi": {
         "titulo": "Cafeteras superautomáticas para oficina y hogar: comparativa",
         "categoria": "Hogar y Energía",
-        "cover": "hogar-energia.svg",
+        "cover": "cafe.svg",
         "lectura_min": "7 min",
         "resumen": "Análisis de cafeteras de grano entero con molinillo integrado para reducir el gasto diario frente a cápsulas en casa y oficinas.",
         "intro": [
@@ -269,9 +269,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "serie-cafeteras-plus-x2.html",
-                "B07MMSHC4R",
-                "Top Ventas", 9.1, "Gama Media",
                 "Philips Serie 2200 EP2220/10",
+                "Top Ventas", 9.1, "Gama Media",
+                "B07MMSHC4R",
                 "Equipada con molinillo 100 % cerámico de 12 ajustes, panel táctil intuitivo y compatibilidad con filtro AquaClean para espaciar descalcificaciones.",
                 ["Molinillo cerámico silencioso", "Limpieza muy sencilla con AquaClean"],
                 ["Cuerpo algo más voluminoso", "Sin recetas automáticas con leche"],
@@ -289,9 +289,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "compact-cafeteras-lite.html",
-                "B002NKT3HQ",
-                "Mejor Diseño Estrecho", 8.9, "Compacta 20 cm",
                 "Melitta Caffeo Solo E950-101",
+                "Mejor Diseño Estrecho", 8.9, "Compacta 20 cm",
+                "B002NKT3HQ",
                 "Con solo 20 cm de ancho, está pensada para quien busca exclusivamente espresso o café largo sin ocupar media encimera.",
                 ["Solo 20 cm de anchura real", "Preinfusión previa y grupo extraíble"],
                 ["No incluye lanza vaporizadora de leche", "Depósito de 1,2 l pensado para 1–2 personas"],
@@ -528,7 +528,7 @@ GUIAS_CURADAS = {
     "estano-nucleo-resina-flux-soldadura-electr": {
         "titulo": "Estaño con núcleo de resina y flux para soldadura: guía",
         "categoria": "Electrónica",
-        "cover": "electronica.svg",
+        "cover": "herramientas.svg",
         "lectura_min": "6 min",
         "resumen": "Comparativa de aleaciones sin plomo SAC305 y Sn99Cu1 con núcleo de flux colofonia en diámetros de 0,5 a 0,7 mm para placas.",
         "intro": [
@@ -577,7 +577,7 @@ GUIAS_CURADAS = {
     "iluminacion-led-escritorio-fatiga-visual": {
         "titulo": "Iluminación LED de escritorio contra fatiga visual: guía",
         "categoria": "Tecnología y Productividad",
-        "cover": "tecnologia-productividad.svg",
+        "cover": "iluminacion.svg",
         "lectura_min": "6 min",
         "resumen": "Análisis de barras de luz asimétricas para monitor y flexos LED con CRI >95 y control sin parpadeo para trabajar de noche.",
         "intro": [
@@ -593,9 +593,9 @@ GUIAS_CURADAS = {
         "productos": [
             _p(
                 "modelo-esencial-iluminacion-pro.html",
-                "B08W2C5W59",
-                "Mejor Calidad-Precio", 9.3, "Gama Media",
                 "Xiaomi Mi Computer Monitor Light Bar",
+                "Mejor Calidad-Precio", 9.3, "Gama Media",
+                "B08W2C5W59",
                 "Barra LED metálica con CRI 95, óptica asimétrica limpia y dial inalámbrico de escritorio para regular brillo y temperatura de color.",
                 ["Excelente acabado metálico y dial giratorio cómodo", "Cero reflejos sobre pantalla mate"],
                 ["En monitores muy curvos el contrapeso requiere ajuste cuidadoso", "No incluye luz trasera ambiental"],
@@ -603,9 +603,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "serie-iluminacion-plus-x2.html",
-                "B08DKQ3JG1",
-                "Top Ventas", 9.0, "Gama Media",
                 "Quntis Monitor Light Bar L206",
+                "Top Ventas", 9.0, "Gama Media",
+                "B08DKQ3JG1",
                 "Barra asimétrica con sensor automático de luz ambiental integrado y pinza adaptable a monitores gruesos o ligeramente curvos.",
                 ["Sensor automático útil durante cambios de luz natural", "Compatible con monitores curvos de hasta 1800R"],
                 ["Botones táctiles en la propia barra (sin dial externo)", "Acabado plástico en la pinza"],
@@ -613,9 +613,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "edicion-studio-iluminacion-max.html",
-                "B0DK59YKRS",
-                "Mejor Gama Alta", 9.7, "Estudio Pro",
                 "BenQ ScreenBar Halo",
+                "Mejor Gama Alta", 9.7, "Estudio Pro",
+                "B0DK59YKRS",
                 "Referencia en óptica asimétrica con luz trasera de sesgo (bias lighting) integrada para reducir el contraste entre monitor y pared.",
                 ["Iluminación frontal + trasera simultánea", "Mando inalámbrico metálico de gran precisión"],
                 ["Precio significativamente superior al resto", "Requiere adaptador USB de al menos 5V/1.5A"],
@@ -652,9 +652,9 @@ GUIAS_CURADAS = {
         "productos": [
             _p(
                 "seleccion-estandar-interfaz-audio-usb-behr.html",
-                "B00SAV96JM",
-                "Mejor Calidad-Precio", 9.3, "2 Entradas / 4 Salidas",
                 "Behringer U-Phoria UMC204HD",
+                "Mejor Calidad-Precio", 9.3, "2 Entradas / 4 Salidas",
+                "B00SAV96JM",
                 "Chasis metálico robusto con 2 previos diseñados por Midas, inserciones analógicas, MIDI I/O y 4 salidas para DJ o mezcla paralela.",
                 ["Conectividad superior en su rango (MIDI + Inserts + 4 salidas)", "Previos Midas silenciosos y construcción metálica"],
                 ["Conector USB-B clásico en lugar de USB-C", "Potenciómetro Mix requiere acostumbrarse"],
@@ -685,7 +685,7 @@ GUIAS_CURADAS = {
     "kit-destornilladores-precision-moviles-por": {
         "titulo": "Kit de destornilladores de precisión para móviles: análisis",
         "categoria": "Electrónica",
-        "cover": "electronica.svg",
+        "cover": "herramientas.svg",
         "lectura_min": "6 min",
         "resumen": "Comparativa de juegos de puntas en acero S2 (Torx, Pentalobe, Tri-Point y PH000) con cabezal giratorio para portátiles y móviles.",
         "intro": [
@@ -734,7 +734,7 @@ GUIAS_CURADAS = {
     "malla-desoldadora-cobre-reparacion-placas": {
         "titulo": "Malla desoldadora de cobre para reparación SMD: guía",
         "categoria": "Electrónica",
-        "cover": "electronica.svg",
+        "cover": "herramientas.svg",
         "lectura_min": "5 min",
         "resumen": "Cómo elegir trenza de cobre desoldadora impregnada en flux por ancho (1,5 a 2,5 mm) para limpiar pads SMD sin dañar pistas.",
         "intro": [
@@ -1035,9 +1035,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "edicion-avanzada-munequeras-powerlifting-e.html",
-                "B07JLXF7LX",
-                "Mejor Relación Rigidez", 9.1, "Fuerza",
                 "Strength Shop Thor Wrist Wraps",
+                "Mejor Relación Rigidez", 9.1, "Fuerza",
+                "B07JLXF7LX",
                 "Tejido grueso y rígido pensado para quien busca sujeción firme en banca pesada a un precio más contenido que las marcas IPF top.",
                 ["Muy rígidas y estables bajo barra pesada", "Aprobadas para uso en fuerza"],
                 ["Tardan unas sesiones en adaptarse a la mano", "Menos transpirables en verano"],
@@ -1097,7 +1097,7 @@ GUIAS_CURADAS = {
     "purificadores-aire-hogar-consumo-electrico": {
         "titulo": "Purificadores de aire para el hogar y consumo eléctrico",
         "categoria": "Hogar y Energía",
-        "cover": "hogar-energia.svg",
+        "cover": "aire.svg",
         "lectura_min": "7 min",
         "resumen": "Análisis de purificadores con filtro HEPA H13 verdadero, tasa CADR real, decibelios nocturnos y consumo en vatios.",
         "intro": [
@@ -1123,9 +1123,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "serie-purificadores-plus-x2.html",
-                "B09QX6JN98",
-                "Top Ventas", 9.3, "Salón / 48 m²",
                 "Xiaomi Smart Air Purifier 4",
+                "Top Ventas", 9.3, "Salón / 48 m²",
+                "B09QX6JN98",
                 "Gran caudal de aire (400 m³/h CADR) en torre compacta con pantalla OLED frontal, sensor láser y control desde Xiaomi Home.",
                 ["Caudal elevado para salones medianos", "Pantalla clara con lectura numérica PM2.5"],
                 ["Ocupa más altura que el Core 300S", "El ionizador conviene desactivarlo si prefieres solo filtrado mecánico"],
@@ -1156,7 +1156,7 @@ GUIAS_CURADAS = {
     "sillas-ergonomicas-espalda-teletrabajo": {
         "titulo": "Sillas ergonómicas para teletrabajo: análisis técnico",
         "categoria": "Tecnología y Productividad",
-        "cover": "tecnologia-productividad.svg",
+        "cover": "silla.svg",
         "lectura_min": "8 min",
         "resumen": "Comparativa de sillas de oficina con respaldo en malla transpirable, soporte lumbar ajustable, reposabrazos 3D y mecanismo sincronizado.",
         "intro": [
@@ -1231,9 +1231,9 @@ GUIAS_CURADAS = {
         "productos": [
             _p(
                 "seleccion-estandar-straps-levantamiento-pe.html",
-                "B0011861UI",
-                "Mejor Calidad-Precio", 9.2, "Algodón Clásico",
                 "Harbinger Padded Cotton Lifting Straps",
+                "Mejor Calidad-Precio", 9.2, "Algodón Clásico",
+                "B0011861UI",
                 "Correas clásicas de algodón grueso con almohadilla NeoTek en la muñeca y costuras reforzadas para barra y poleas.",
                 ["Muy cómodas gracias al acolchado en muñeca", "El algodón muerde con firmeza la barra"],
                 ["Llevan unos segundos enrollarlas en la barra", "El algodón absorbe sudor tras meses de uso"],
@@ -1251,9 +1251,9 @@ GUIAS_CURADAS = {
             ),
             _p(
                 "edicion-avanzada-straps-levantamiento-pesa.html",
-                "B001F1VCEG",
-                "Máxima Carga", 9.5, "Nailon Balístico",
                 "IronMind Strong-Enough Lifting Straps",
+                "Máxima Carga", 9.5, "Nailon Balístico",
+                "B001F1VCEG",
                 "Correas de nailon balístico diseñadas para levantamientos pesados de powerlifting y strongman sin estiramiento ni roturas.",
                 ["Resistencia a la tracción prácticamente ilimitada", "No ceden ni se deshilachan con barras agresivas"],
                 ["Sin acolchado de neopreno (tacto firme directo)", "Al principio requieren varias sesiones para domar el tejido"],

@@ -514,6 +514,8 @@ h1, h2, h3, h4 {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow-wrap: break-word;
   box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -550,10 +552,11 @@ h1, h2, h3, h4 {
 }
 
 .blog-body {
-  padding: 18px 20px 20px;
+  padding: 18px 20px 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
 }
 
 .blog-title {
@@ -603,11 +606,18 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-lg);
   padding: 24px;
   margin-bottom: 22px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
   box-shadow: var(--shadow-sm);
 }
 
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
 
 .inp {
   width: 100%;
@@ -807,7 +817,7 @@ tbody tr:hover { background: #FAFAFC; }
   background: var(--surface);
   border-top: 1px solid var(--border);
   margin-top: 56px;
-  padding: 44px 20px 28px;
+  padding: 44px 20px 84px;
 }
 
 .footer-inner {
@@ -868,18 +878,24 @@ tbody tr:hover { background: #FAFAFC; }
 /* Banner cookies discreto */
 .cookie-banner {
   position: fixed;
-  bottom: 16px;
-  right: 16px;
-  left: 16px;
-  max-width: 480px;
-  margin-left: auto;
+  bottom: 14px;
+  left: 14px;
+  right: auto;
+  max-width: 360px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
-  padding: 16px 18px;
+  padding: 12px 14px;
   z-index: 70;
   display: none;
+}
+
+@media (max-width: 480px) {
+  .cookie-banner {
+    right: 14px;
+    max-width: none;
+  }
 }
 
 .cookie-banner.show { display: block; }
